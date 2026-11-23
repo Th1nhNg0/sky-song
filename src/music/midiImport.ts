@@ -1,6 +1,7 @@
-import { Midi } from '@tonejs/midi';
+import type { Midi } from '@tonejs/midi';
 import { trackBeats, type TrackedBeats } from './beatTracking';
 import { C_MAJOR, planKeys, type KeyPlan } from './keySections';
+import { parseMidi } from './midiRepair';
 import { midiSafeText } from './midiText';
 import { getInstrument, INSTRUMENTS } from './instruments';
 import { pitchClass } from './keys';
@@ -604,7 +605,7 @@ export function trimToNoteLimit(project: Project): number {
 
 /** Converts a Standard MIDI File into a project that only uses real game pads. */
 export function midiToProject(bytes: ArrayBuffer | Uint8Array, title: string): Project {
-  const midi = new Midi(bytes);
+  const midi = parseMidi(bytes);
   const native = nativeProject(midi, title);
   if (native) return native;
   const [meter] = midi.header.timeSignatures;
